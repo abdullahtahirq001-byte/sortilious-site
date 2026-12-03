@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sortilious: automatic file organizer for Windows</title>
+<meta name="description" content="Sortilious sorts your Downloads and Desktop folders automatically, waits for downloads to finish, unpacks archives and keeps program folders safe. Free to sort. $15 once for Pro.">
+<link rel="icon" href="sortilious_icon.png" type="image/png">
+<style>
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --ink:#161a33; --muted:#555b78; --line:#d9dcea;
+  --brand:#2e3480; --brand-ink:#ffffff; --teal:#0e7480; --amber:#b86a00;
+  --good-bg:#e4f5ee; --warn-bg:#fff1dc; --mess-bg:#fbeaea;
+}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1226; --surface:#181c38; --ink:#eef0fb; --muted:#a9aecb; --line:#2c3157;
+    --brand:#8ea0ff; --brand-ink:#0f1226; --teal:#58d0dc; --amber:#ffbe5a;
+    --good-bg:#12302b; --warn-bg:#352a15; --mess-bg:#3a1c25;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1226; --surface:#181c38; --ink:#eef0fb; --muted:#a9aecb; --line:#2c3157;
+  --brand:#8ea0ff; --brand-ink:#0f1226; --teal:#58d0dc; --amber:#ffbe5a;
+  --good-bg:#12302b; --warn-bg:#352a15; --mess-bg:#3a1c25;
+}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;gap:12px;padding:20px 0}
+header img{width:40px;height:40px;border-radius:10px}
+header strong{font-size:20px;letter-spacing:.2px}
+header nav{margin-left:auto;display:flex;gap:20px}
+header nav a{color:var(--muted);text-decoration:none;font-size:15px}
+header nav a:hover{color:var(--ink)}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:34px 0 16px;max-width:15em;letter-spacing:-.8px}
+h2{font-size:clamp(24px,3.6vw,32px);line-height:1.2;margin:0 0 14px;letter-spacing:-.3px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 14px;max-width:62ch}
+.lead{font-size:20px;color:var(--muted);max-width:44ch}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);padding:14px 26px;border-radius:12px;font-weight:700;text-decoration:none;font-size:17px}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:26px 0 8px}
+.note{font-size:14px;color:var(--muted)}
+section{padding:54px 0;border-top:1px solid var(--line)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.panel{border-radius:16px;padding:20px 22px;border:1px solid var(--line);background:var(--surface)}
+.panel.before{background:var(--mess-bg)}
+.panel.after{background:var(--good-bg)}
+.panel h3{margin-bottom:12px}
+.panel ul{list-style:none;margin:0;padding:0;font:14.5px/1.85 ui-monospace,Consolas,"Cascadia Mono",monospace}
+.panel li.dir{font-weight:700;margin-top:8px}
+.panel li.dir:first-child{margin-top:0}
+.panel li.f{padding-left:22px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.card ul{margin:10px 0 0;padding-left:20px}
+.card li{margin-bottom:6px}
+.price{font-size:46px;font-weight:800;letter-spacing:-1px;line-height:1}
+.price small{font-size:17px;font-weight:600;color:var(--muted);letter-spacing:0}
+.pro{border:2px solid var(--brand)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0}
+footer{padding:36px 0 50px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
+footer p{max-width:70ch}
+@media (max-width:700px){.ba{grid-template-columns:1fr}header nav{display:none}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="sortilious_icon.png" alt="" width="40" height="40">
+  <strong>Sortilious</strong>
+  <nav><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#privacy">Privacy</a><a href="#refunds">Refunds</a></nav>
+</header>
+
+<main>
+<div>
+  <h1>Your Downloads folder, kept tidy automatically</h1>
+  <p class="lead">Sortilious sorts new files into Images, Videos, Audio and Documents the moment they finish downloading. It runs quietly on your Windows PC.</p>
+  <div class="cta">
+    <a class="btn" href="https://buy.polar.sh/polar_cl_2nifnmND2CHVNWU9Sekygg735VFCFoqRoZUxx1mv0bp">Buy Sortilious Pro for $15</a>
+    <a class="btn ghost" href="#pricing">See what is free</a>
+  </div>
+  <p class="note">Windows 10 and 11. The installer will be available on this page at launch.</p>
+</div>
+
+<section id="how">
+  <h2>What it does to a messy folder</h2>
+  <p>You keep downloading. Sortilious keeps the folder in order, and every action can be undone.</p>
+  <div class="ba">
+    <div class="panel before">
+      <h3>Before</h3>
+      <ul>
+        <li>IMG_4021.HEIC</li><li>Homework 3.pdf</li><li>setup_vlc.exe</li><li>episodes_s01.zip</li>
+        <li>holiday.mp4</li><li>invoice (2).pdf</li><li>song.mp3</li><li>screenshot 14.png</li>
+      </ul>
+    </div>
+    <div class="panel after">
+      <h3>After</h3>
+      <ul>
+        <li class="dir">Images</li><li class="f">IMG_4021.jpg</li><li class="f">screenshot 14.png</li>
+        <li class="dir">Videos</li><li class="f">holiday.mp4</li><li class="f">episode 01–06.mkv</li>
+        <li class="dir">Documents</li><li class="f">Homework 3.pdf</li><li class="f">invoice (2).pdf</li>
+        <li class="dir">Audio</li><li class="f">song.mp3</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="card"><h3>It waits for downloads to finish</h3><p>Files that are still downloading are left alone, so you never end up with half a zip file moved around.</p></div>
+    <div class="card"><h3>It protects programs</h3><p>A program or code project folder is kept whole, so tools like VLC never get split into pieces.</p></div>
+    <div class="card"><h3>It unpacks archives</h3><p>Zip, tar and tar.gz files are unpacked into their own folders, with an option to sort the contents into Videos, Images and more.</p></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2>Free to sort. Pay once for the rest.</h2>
+  <p>Every feature is free for the first 7 days, with no card needed. After that, the free features stay free forever.</p>
+  <div class="cols">
+    <div class="card">
+      <h3>Free forever</h3>
+      <div class="price">$0</div>
+      <ul>
+        <li>Sort files into folders by type</li>
+        <li>Custom rules, rule editor and presets for students, photographers, gamers and offices</li>
+        <li>Collect files from subfolders</li>
+        <li>Storage report</li>
+      </ul>
+    </div>
+    <div class="card pro">
+      <h3>Pro</h3>
+      <div class="price">$15 <small>one-time, yours for life</small></div>
+      <ul>
+        <li>Watch mode: sorts new downloads in the background</li>
+        <li>Unpack zip, tar and tar.gz archives</li>
+        <li>Undo, undo all and a full history</li>
+        <li>Scheduled cleanups</li>
+        <li>Clean old files, old installers and empty folders</li>
+        <li>HEIC to JPG conversion</li>
+        <li>Find duplicates and send them to the Recycle Bin</li>
+      </ul>
+      <p style="margin-top:16px"><a class="btn" href="https://buy.polar.sh/polar_cl_2nifnmND2CHVNWU9Sekygg735VFCFoqRoZUxx1mv0bp">Buy Pro for $15</a></p>
+      <p class="note">One license key works on up to 3 of your PCs. No subscription. Local taxes may be added at checkout.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Questions</h2>
+  <details><summary>Does Sortilious need an internet connection?</summary><p>No. It sorts files on your PC. The only time it goes online is to check your license key when you activate Pro.</p></details>
+  <details><summary>What happens when the 7-day trial ends?</summary><p>Nothing is deleted. The app drops to the free version, and you can buy a license key whenever you like.</p></details>
+  <details><summary>Can I undo a sort?</summary><p>Yes, with Pro. It keeps a history of what it moved and puts files back where they were.</p></details>
+  <details><summary>Which Windows versions work?</summary><p>Windows 10 and 11.</p></details>
+</section>
+
+<section id="privacy">
+  <h2>Privacy</h2>
+  <p>Sortilious does not upload, scan or read the contents of your files. Sorting happens entirely on your PC, and the app collects no usage data.</p>
+  <p>When you activate a license key, the app contacts the license service to confirm the key. That is the only thing it sends.</p>
+  <p>This website uses no cookies and no analytics. Payments are handled by Polar, who is the merchant of record for every sale. Polar processes your card details, and we never see them. Polar’s own privacy policy covers how they handle payment data.</p>
+</section>
+
+<section id="refunds">
+  <h2>Refund policy</h2>
+  <p>If Sortilious Pro isn’t right for you, email <a href="mailto:support@sortilious.com">support@sortilious.com</a> within 14 days of buying and you will get a full refund. Please include the email address you used at checkout.</p>
+  <p>Refunds go back to the original payment method. Your license key stops working once a refund is issued.</p>
+</section>
+</main>
+
+<footer>
+  <p><strong>Sortilious</strong> &middot; Questions, license help or refunds: <a href="mailto:support@sortilious.com">support@sortilious.com</a></p>
+  <p>Payments are processed by Polar, the merchant of record. Sortilious is not affiliated with Microsoft. Windows is a trademark of Microsoft Corporation.</p>
+</footer>
+</div>
+</body>
+</html>
