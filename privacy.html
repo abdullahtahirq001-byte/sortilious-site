@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy policy | Sortilious</title>
+<link rel="icon" href="sortilious_icon.png" type="image/png">
+<style>
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --ink:#161a33; --muted:#555b78; --line:#d9dcea;
+  --brand:#2e3480; --brand-ink:#ffffff; --teal:#0e7480; --amber:#b86a00;
+  --good-bg:#e4f5ee; --warn-bg:#fff1dc; --mess-bg:#fbeaea;
+}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1226; --surface:#181c38; --ink:#eef0fb; --muted:#a9aecb; --line:#2c3157;
+    --brand:#8ea0ff; --brand-ink:#0f1226; --teal:#58d0dc; --amber:#ffbe5a;
+    --good-bg:#12302b; --warn-bg:#352a15; --mess-bg:#3a1c25;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1226; --surface:#181c38; --ink:#eef0fb; --muted:#a9aecb; --line:#2c3157;
+  --brand:#8ea0ff; --brand-ink:#0f1226; --teal:#58d0dc; --amber:#ffbe5a;
+  --good-bg:#12302b; --warn-bg:#352a15; --mess-bg:#3a1c25;
+}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;gap:12px;padding:20px 0}
+header img{width:40px;height:40px;border-radius:10px}
+header strong{font-size:20px;letter-spacing:.2px}
+header nav{margin-left:auto;display:flex;gap:20px}
+header nav a{color:var(--muted);text-decoration:none;font-size:15px}
+header nav a:hover{color:var(--ink)}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:34px 0 16px;max-width:15em;letter-spacing:-.8px}
+h2{font-size:clamp(24px,3.6vw,32px);line-height:1.2;margin:0 0 14px;letter-spacing:-.3px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 14px;max-width:62ch}
+.lead{font-size:20px;color:var(--muted);max-width:44ch}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);padding:14px 26px;border-radius:12px;font-weight:700;text-decoration:none;font-size:17px}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:26px 0 8px}
+.note{font-size:14px;color:var(--muted)}
+section{padding:54px 0;border-top:1px solid var(--line)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.panel{border-radius:16px;padding:20px 22px;border:1px solid var(--line);background:var(--surface)}
+.panel.before{background:var(--mess-bg)}
+.panel.after{background:var(--good-bg)}
+.panel h3{margin-bottom:12px}
+.panel ul{list-style:none;margin:0;padding:0;font:14.5px/1.85 ui-monospace,Consolas,"Cascadia Mono",monospace}
+.panel li.dir{font-weight:700;margin-top:8px}
+.panel li.dir:first-child{margin-top:0}
+.panel li.f{padding-left:22px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.card ul{margin:10px 0 0;padding-left:20px}
+.card li{margin-bottom:6px}
+.price{font-size:46px;font-weight:800;letter-spacing:-1px;line-height:1}
+.price small{font-size:17px;font-weight:600;color:var(--muted);letter-spacing:0}
+.pro{border:2px solid var(--brand)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0}
+footer{padding:36px 0 50px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
+footer p{max-width:70ch}
+@media (max-width:700px){.ba{grid-template-columns:1fr}header nav{display:none}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="sortilious_icon.png" alt="" width="40" height="40">
+  <strong>Sortilious</strong>
+  <nav><a href="index.html">Home</a></nav>
+</header>
+<main>
+<section style="border-top:0">
+  <h1 style="font-size:clamp(30px,5vw,44px)">Privacy policy</h1>
+  <p class="note">Last updated: December 5, 2026</p>
+
+  <h2>Your files</h2>
+  <p>Sortilious sorts files on your PC. It does not upload, copy, scan or read the contents of your files. It reads file names, types and sizes in the folders you choose, so it can sort them. Its undo history is stored only on your PC.</p>
+
+  <h2>What the app sends over the internet</h2>
+  <p>Sorting needs no internet connection. The app goes online only for Pro license keys:</p>
+  <ul>
+    <li><strong>When you activate a key:</strong> the app sends your license key and your computer’s name, with a short device code, to the license service run by our payment provider, Polar. This lets the service count how many PCs use your key and lets you see them in your customer portal.</li>
+    <li><strong>About once a week:</strong> the app sends the key and its activation number to Polar to confirm that the key is still valid, for example that it was not refunded.</li>
+    <li><strong>When you remove the license from a PC:</strong> the app tells Polar to free that PC’s place.</li>
+  </ul>
+  <p>The app collects no usage statistics, crash reports or advertising data. The free trial is tracked only on your PC.</p>
+
+  <h2>Payments</h2>
+  <p>Sales are handled by Polar, who is the merchant of record. Polar collects your email address, payment details and country at checkout. We never see your card details. Polar’s own privacy policy covers how they handle that data.</p>
+
+  <h2>This website</h2>
+  <p>This website uses no cookies and no analytics. It is hosted on GitHub Pages, which may keep standard server logs, such as IP addresses.</p>
+
+  <h2>Microsoft Store</h2>
+  <p>If you install Sortilious from the Microsoft Store, Microsoft handles the download and may collect its own install and usage data under its own policy. Sortilious does not receive it.</p>
+
+  <h2>Your choices and contact</h2>
+  <p>To ask about your data, to have a license record removed, or to ask any question about this policy, email <a href="mailto:support@sortilious.com">support@sortilious.com</a>.</p>
+</section>
+</main>
+<footer>
+  <p><strong>Sortilious</strong> &middot; <a href="mailto:support@sortilious.com">support@sortilious.com</a> &middot; <a href="index.html">Home</a></p>
+</footer>
+</div>
+</body>
+</html>
